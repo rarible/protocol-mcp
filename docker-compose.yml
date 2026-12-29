@@ -33,9 +33,9 @@ services:
       depends_on:
         - traefik
       environment:
-        # Provide your API key here. Override in CI with
-        # `API_KEY=<new-key> docker compose up -d`.
-        RARIBLEPROTOCOL_API_KEY_AUTH: "${API_KEY_AUTH:-2faa7c04-62f5-46a0-8a57-d09882a05efd}"
+        # Provide your own API key:
+        # `API_KEY_AUTH=<your-key> docker compose up -d`.
+        RARIBLEPROTOCOL_API_KEY_AUTH: "${API_KEY_AUTH:?Get a free key at https://api.rarible.org/dashboard}"
 
       # Traefik routing labels
       labels:
